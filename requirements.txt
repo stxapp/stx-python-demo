@@ -1,1 +1,1 @@
-stx-python==0.10.1
+stx-python==0.11.0
