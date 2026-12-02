@@ -245,7 +245,30 @@ Recent fills: 5
 `python examples/create_markets.py` creates markets as your app rather than with an API key: it needs an app (OAuth client) that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. See [Creating markets](https://docs.stxapp.io/apps/creating-markets/). Set `STX_CLIENT_ID` and `STX_CLIENT_SECRET` (and `STX_REGION`, `STX_ENV` for an exchange other than US demo). It picks the next NBA game with a published roster and sends a dry run of the home team's full-game, 1st half and 1st quarter spreads, a player points line and a whole-number spread; `--create` then creates the ones that passed and sends them again. Code: [`examples/create_markets.py`](examples/create_markets.py).
 
 ```text
-SAMPLE_OUTPUT
+Spreads can be created on: ['basketball_game', 'football_game']
+Golden State Warriors at New Orleans Pelicans 9a3dbf08-b3d1-4cb4-83f6-96d8792352b1, starts 2026-12-08T01:00:00.000000Z
+
+Dry run (New Orleans Pelicans spreads, Al Horford points):
+  0  valid    spread -6.5
+  1  valid    spread 4.5
+  2  valid    spread_f2 -3.5
+  3  valid    spread_r1 -1.5
+  4  valid    POINTS 24.5
+  5  rejected spread -6            invalid_line
+
+Creating:
+  0  created  spread -6.5          a9e5358a-81a2-4f5e-9b5f-06df289f7345
+  1  created  spread 4.5           3e482be4-0872-4445-8290-2ab5fc39212c
+  2  created  spread_f2 -3.5       54526f20-18e9-482e-9b95-85cdff92834d
+  3  created  spread_r1 -1.5       e0422e3f-eb02-4339-950b-18b14caa46ef
+  4  created  POINTS 24.5          014c62c8-de48-486b-a489-5d29a0d6f463
+
+Sending again:
+  0  exists   spread -6.5          a9e5358a-81a2-4f5e-9b5f-06df289f7345
+  1  exists   spread 4.5           3e482be4-0872-4445-8290-2ab5fc39212c
+  2  exists   spread_f2 -3.5       54526f20-18e9-482e-9b95-85cdff92834d
+  3  exists   spread_r1 -1.5       e0422e3f-eb02-4339-950b-18b14caa46ef
+  4  exists   POINTS 24.5          014c62c8-de48-486b-a489-5d29a0d6f463
 ```
 
 A spread's line is the home team's: `-6.5` means it wins by 7 or more. A whole number such as `-6` can push, so it is rejected with `invalid_line`. The Smoke workflow does not run this script, since it needs an allow-listed app.

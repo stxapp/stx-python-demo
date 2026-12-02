@@ -29,11 +29,14 @@ def show(results, markets):
         print(f"  {r.index}  {r.status:<8} {what:<20} {detail}")
 
 
+# The exchange: STX_HOST, or STX_REGION and STX_ENV (default US demo).
+exchange = (
+    {"host": os.environ["STX_HOST"]}
+    if os.environ.get("STX_HOST")
+    else {"region": os.environ.get("STX_REGION", "us"), "env": os.environ.get("STX_ENV", "demo")}
+)
 app = oauth.OAuthClient.discover(
-    client_id=os.environ["STX_CLIENT_ID"],
-    client_secret=os.environ["STX_CLIENT_SECRET"],
-    region=os.environ.get("STX_REGION", "us"),
-    env=os.environ.get("STX_ENV", "demo"),
+    client_id=os.environ["STX_CLIENT_ID"], client_secret=os.environ["STX_CLIENT_SECRET"], **exchange
 )
 
 with app.app_client("events markets.write") as stx:
