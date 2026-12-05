@@ -275,7 +275,7 @@ A spread's line is the home team's: `-6.5` means it wins by 7 or more. A whole n
 
 ## Sample app
 
-[`examples/app/`](examples/app/) is a complete web app, built with FastAPI, for building on STX as an app: members sign in with their STX account (or connect it to your own login), and the app shows their balance, positions, orders, fills and settlements, places and cancels orders for them, streams their account and live order books, and disconnects. It uses OAuth credentials from [STX Apps](https://apps.stxapp.io) rather than an API key. Setup, the two login modes and a map of the code are in its [README](examples/app/README.md).
+[`examples/app/`](examples/app/) is a complete web app, built with FastAPI, for building on STX as an app: members sign in with their STX account (or connect it to your own login), and the app shows their balance, positions, orders, fills and settlements, places and cancels orders for them, streams their account and live order books, and disconnects. It uses OAuth credentials from [STX Build](https://build.stxapp.io) rather than an API key. Setup, the two login modes and a map of the code are in its [README](examples/app/README.md).
 
 ## Tests
 
