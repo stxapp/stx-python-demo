@@ -97,7 +97,7 @@ def describe(exc: Exception, *, connect_url: str, return_url: str) -> ErrorPage:
             403,
             "This server is not on the app's IP allow-list",
             "STX takes orders from an app only from the addresses listed for it. Reads work from anywhere. "
-            "Add this server's public address to the app in STX Apps.",
+            "Add this server's public address to the app in STX Build.",
             "About the IP allow-list",
             f"{DOCS}/oauth/ip-allow-list/",
             "ip_not_allowed",

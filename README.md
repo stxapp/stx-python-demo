@@ -242,7 +242,7 @@ Recent fills: 5
 
 ### Create spread and player-prop markets
 
-`python examples/create_markets.py` creates markets as your app rather than with an API key: it needs an app (OAuth client) that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. See [Creating markets](https://docs.stxapp.io/apps/creating-markets/). Set `STX_CLIENT_ID` and `STX_CLIENT_SECRET` (and `STX_REGION`, `STX_ENV` for an exchange other than US demo). It picks the next NBA game with a published roster and sends a dry run of the home team's full-game, 1st half and 1st quarter spreads, a player points line and a whole-number spread; `--create` then creates the ones that passed and sends them again. Code: [`examples/create_markets.py`](examples/create_markets.py).
+`python examples/create_markets.py` creates markets as your app rather than with an API key: it needs an app (OAuth client) that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. See [Creating markets](https://docs.stxapp.io/build/creating-markets/). Set `STX_CLIENT_ID` and `STX_CLIENT_SECRET` (and `STX_REGION`, `STX_ENV` for an exchange other than US demo). It picks the next NBA game with a published roster and sends a dry run of the home team's full-game, 1st half and 1st quarter spreads, a player points line and a whole-number spread; `--create` then creates the ones that passed and sends them again. Code: [`examples/create_markets.py`](examples/create_markets.py).
 
 ```text
 Spreads can be created on: ['basketball_game', 'football_game']
@@ -275,7 +275,7 @@ A spread's line is the home team's: `-6.5` means it wins by 7 or more. A whole n
 
 ## Sample app
 
-[`examples/app/`](examples/app/) is a complete web app, built with FastAPI, for building on STX as an app: members sign in with their STX account (or connect it to your own login), and the app shows their balance, positions, orders, fills and settlements, places and cancels orders for them, streams their account and live order books, and disconnects. It uses OAuth credentials from [STX Apps](https://apps.stxapp.io) rather than an API key. Setup, the two login modes and a map of the code are in its [README](examples/app/README.md).
+[`examples/app/`](examples/app/) is a complete web app, built with FastAPI, for building on STX as an app: members sign in with their STX account (or connect it to your own login), and the app shows their balance, positions, orders, fills and settlements, places and cancels orders for them, streams their account and live order books, and disconnects. It uses OAuth credentials from [STX Build](https://build.stxapp.io) rather than an API key. Setup, the two login modes and a map of the code are in its [README](examples/app/README.md).
 
 ## Tests
 

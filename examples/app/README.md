@@ -42,13 +42,13 @@ Everything else is the same in both modes.
 
 ## Get credentials
 
-1. Sign up at [apps.stxapp.io](https://apps.stxapp.io) (STX Apps), create your organization and register an app on the **demo** environment. You also get a demo member account with test funds to connect.
+1. Sign up at [build.stxapp.io](https://build.stxapp.io) (STX Build), create your organization and register an app on the **demo** environment. You also get a demo member account with test funds to connect.
 2. Choose **Web app** as the application type. You get a `client_id` and a `client_secret`. The secret is shown once: keep it.
 3. Add the callback URL `http://localhost:8765/callback`. A `localhost` callback matches on any port, so another local port works too.
 4. Allow these scopes: `profile.read balance.read portfolio.read orders.read orders.write` for members, `market_data` for the app's own token, and `openid` for `LOGIN_MODE=stx`.
 5. Add your public IP address to the app's IP allow-list. STX takes orders from an app only from listed addresses; reads work from anywhere.
 
-[Apps](https://docs.stxapp.io/apps/) and [OAuth](https://docs.stxapp.io/oauth/) explain each step.
+[Apps](https://docs.stxapp.io/build/) and [OAuth](https://docs.stxapp.io/oauth/) explain each step.
 
 ## Run it
 
@@ -68,7 +68,7 @@ Open <http://localhost:8765>. The app talks to the US demo exchange unless you s
 
 | Setting | What it is |
 |---|---|
-| `STX_OAUTH_CLIENT_ID`, `STX_OAUTH_CLIENT_SECRET` | Your app's credentials from STX Apps |
+| `STX_OAUTH_CLIENT_ID`, `STX_OAUTH_CLIENT_SECRET` | Your app's credentials from STX Build |
 | `STX_OAUTH_REDIRECT_URI` | Your callback URL, exactly as registered |
 | `LOGIN_MODE` | `stx` or `own` |
 | `STX_REGION`, `STX_ENV`, `STX_HOST` | The exchange. Defaults to `us` and `demo` |
@@ -135,7 +135,7 @@ Each SDK exception has its own page ([`sample/errors.py`](sample/errors.py)):
 | `oauth.STXGrantRevokedException` | The member disconnected the app in STX, or the connection expired. The SDK has deleted the tokens | Connect again |
 | `stx.STXTermsRequiredException` | New STX terms are in effect. Reads and cancels still work; orders wait | A link to the STX terms page that brings the member back to the dashboard (`oauth.terms_url_with_return`) |
 | `oauth.STXAccountPendingException` | The member's STX account is still being verified | Try again later |
-| `stx.STXIpNotAllowedException` | An order from an address not on the app's IP allow-list | Add the address in STX Apps |
+| `stx.STXIpNotAllowedException` | An order from an address not on the app's IP allow-list | Add the address in STX Build |
 | `stx.STXInsufficientScopeException` | A call needs a scope the member did not allow | Connect again and allow it. A dashboard section shows this inline instead |
 | `stx.STXRejectedException` | STX refused the order (a closed market, a bad price) | STX's reason |
 | `oauth.STXAccessDeniedException`, `oauth.STXTermsNotAcceptedException`, `oauth.STXOAuthException` | The member did not finish connecting, or the callback was not valid | Start again |
