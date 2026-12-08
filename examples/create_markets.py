@@ -10,7 +10,7 @@
 
 Creating markets needs an app (OAuth client) that STX has granted the
 markets.write scope, called from an address on its IP allow-list. An API key
-cannot create markets. See https://docs.stxapp.io/apps/creating-markets/
+cannot create markets. See https://docs.stxapp.io/build/creating-markets/
 
 Run: STX_CLIENT_ID=... STX_CLIENT_SECRET=... python examples/create_markets.py
      ... python examples/create_markets.py --create

@@ -242,7 +242,7 @@ Recent fills: 5
 
 ### Create spread and player-prop markets
 
-`python examples/create_markets.py` creates markets as your app rather than with an API key: it needs an app (OAuth client) that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. See [Creating markets](https://docs.stxapp.io/apps/creating-markets/). Set `STX_CLIENT_ID` and `STX_CLIENT_SECRET` (and `STX_REGION`, `STX_ENV` for an exchange other than US demo). It picks the next NBA game with a published roster and sends a dry run of the home team's full-game, 1st half and 1st quarter spreads, a player points line and a whole-number spread; `--create` then creates the ones that passed and sends them again. Code: [`examples/create_markets.py`](examples/create_markets.py).
+`python examples/create_markets.py` creates markets as your app rather than with an API key: it needs an app (OAuth client) that STX has granted the `markets.write` scope, run from an address on the app's IP allow-list. See [Creating markets](https://docs.stxapp.io/build/creating-markets/). Set `STX_CLIENT_ID` and `STX_CLIENT_SECRET` (and `STX_REGION`, `STX_ENV` for an exchange other than US demo). It picks the next NBA game with a published roster and sends a dry run of the home team's full-game, 1st half and 1st quarter spreads, a player points line and a whole-number spread; `--create` then creates the ones that passed and sends them again. Code: [`examples/create_markets.py`](examples/create_markets.py).
 
 ```text
 Spreads can be created on: ['basketball_game', 'football_game']

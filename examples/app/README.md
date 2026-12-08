@@ -48,7 +48,7 @@ Everything else is the same in both modes.
 4. Allow these scopes: `profile.read balance.read portfolio.read orders.read orders.write` for members, `market_data` for the app's own token, and `openid` for `LOGIN_MODE=stx`.
 5. Add your public IP address to the app's IP allow-list. STX takes orders from an app only from listed addresses; reads work from anywhere.
 
-[Apps](https://docs.stxapp.io/apps/) and [OAuth](https://docs.stxapp.io/oauth/) explain each step.
+[Apps](https://docs.stxapp.io/build/) and [OAuth](https://docs.stxapp.io/oauth/) explain each step.
 
 ## Run it
 
