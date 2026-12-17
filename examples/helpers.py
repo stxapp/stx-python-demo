@@ -9,9 +9,22 @@ from datetime import datetime, timezone
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 from typing import Any, Callable, Optional
 
-from stx import STX, AsyncSTX, STXComboException, STXComboPriceMovedException
+from stx import STX, AsyncSTX, STXComboException, STXComboPriceMovedException, STXNotFoundException
 from stx.combos import BestQuote, CashOut, ComboPlacement, RfqOpened
 from stx.models import Market
+
+
+def read_order(client: STX, order_id: str, tries: int = 10):
+    """The order, read back by id. A just-placed order can take a moment to be readable,
+    so a "not found" is retried for up to five seconds."""
+    for attempt in range(tries):
+        try:
+            return client.order(order_id)
+        except STXNotFoundException:
+            if attempt == tries - 1:
+                raise
+            print("         (not readable yet, retrying)")
+            time.sleep(0.5)
 
 
 def best_bid(market: Market) -> str:
