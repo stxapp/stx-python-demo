@@ -9,6 +9,7 @@ import unittest
 import unittest.mock
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "examples"))
 
@@ -365,20 +366,34 @@ class MakerQuoteAmount(unittest.TestCase):
 
 class ReadOrderTest(unittest.TestCase):
     class Client:
-        def __init__(self, misses):
+        def __init__(self, misses, statuses=("open",)):
             self.misses = misses
+            self.statuses = list(statuses)
             self.calls = 0
 
         def order(self, order_id):
             self.calls += 1
             if self.calls <= self.misses:
                 raise STXNotFoundException("Order not found", status_code=404)
-            return {"id": order_id}
+            status = self.statuses.pop(0) if len(self.statuses) > 1 else self.statuses[0]
+            return SimpleNamespace(id=order_id, status=status)
 
     def test_a_just_placed_order_not_readable_yet_is_read_again(self):
         client = self.Client(misses=2)
         with unittest.mock.patch("helpers.time.sleep"):
-            self.assertEqual(read_order(client, "o-1"), {"id": "o-1"})
+            self.assertEqual(read_order(client, "o-1").id, "o-1")
+        self.assertEqual(client.calls, 3)
+
+    def test_a_just_cancelled_order_still_open_is_read_until_cancelled(self):
+        client = self.Client(misses=0, statuses=("open", "open", "cancelled"))
+        with unittest.mock.patch("helpers.time.sleep"):
+            self.assertEqual(read_order(client, "o-1", until=("cancelled",)).status, "cancelled")
+        self.assertEqual(client.calls, 3)
+
+    def test_a_status_that_never_comes_returns_the_last_answer(self):
+        client = self.Client(misses=0, statuses=("open",))
+        with unittest.mock.patch("helpers.time.sleep"):
+            self.assertEqual(read_order(client, "o-1", until=("cancelled",), tries=3).status, "open")
         self.assertEqual(client.calls, 3)
 
     def test_an_order_that_never_appears_still_raises(self):

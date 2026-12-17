@@ -67,7 +67,7 @@ with STX() as client:
 
     # 5. Confirm the final state.
     if order_id is not None:
-        done = client.order(order_id)
+        done = read_order(client, order_id, until=("cancelled", "filled"))
         print(f"Final:   status {done.status}  filled {done.filled}")
         if done.status != "cancelled":
             exit_code = 1
