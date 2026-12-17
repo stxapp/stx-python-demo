@@ -34,7 +34,7 @@ from stx import (
     STXValidationException,
 )
 
-from helpers import best_offer, find_resting_buy, market_name, upcoming
+from helpers import best_offer, find_resting_buy, market_name, read_order, upcoming
 
 
 def find_offered_market(client, sport=None, scan=1000):
@@ -51,7 +51,7 @@ def find_offered_market(client, sport=None, scan=1000):
 
 def wait_until_done(client, order_id, tries=20):
     """The order once it is filled or cancelled (a fill-or-kill order is decided at once)."""
-    order = client.order(order_id)
+    order = read_order(client, order_id)
     while order.status not in ("filled", "cancelled") and tries > 0:
         time.sleep(0.5)
         tries -= 1

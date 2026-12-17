@@ -54,8 +54,7 @@ jobs:
             region: ontario
             env: demo
             required: false
-            # An older release: fill_mode is ignored and a normal order is placed.
-            fill_modes: ignored
+            fill_modes: "on"
     name: smoke (${{ matrix.name }})
     env:
       STX_REGION: ${{ matrix.region }}
@@ -106,6 +105,8 @@ jobs:
         run: |
           set -o pipefail
           python examples/trade.py | tee trade.log
+          # A demo exchange can have no market to rest on for a while: skip, don't fail.
+          if grep -q '^No open market right now' trade.log; then echo "::notice::no open market to rest a buy on ${{ matrix.name }} right now; trade is skipped"; exit 0; fi
           grep -q '^Placed: ' trade.log || { echo "::error::trade placed no order on ${{ matrix.name }}"; exit 1; }
           grep -q '^Final:   status cancelled' trade.log || { echo "::error::trade did not end with its order cancelled on ${{ matrix.name }}"; exit 1; }
 
@@ -114,6 +115,7 @@ jobs:
         run: |
           set -o pipefail
           python examples/fill_modes.py | tee fill_modes.log
+          if grep -q '^No open market right now' fill_modes.log; then echo "::notice::no open market to rest a buy on ${{ matrix.name }} right now; fill_modes is skipped"; exit 0; fi
           grep -qE '^Cancel: .* cancelled' fill_modes.log || { echo "::error::fill_modes did not cancel its resting order on ${{ matrix.name }}"; exit 1; }
           if [ "${{ matrix.fill_modes }}" = on ]; then
             grep -q '^Rests: .* fill mode post_only' fill_modes.log || { echo "::error::the post-only order did not rest as post-only on ${{ matrix.name }}"; exit 1; }
@@ -131,6 +133,7 @@ jobs:
         run: |
           set -o pipefail
           python examples/live.py 10 | tee live.log
+          if grep -q '^No open market to watch right now' live.log; then echo "::notice::no open market to watch on ${{ matrix.name }} right now; live is skipped"; exit 0; fi
           grep -q '^\[account\] available ' live.log || { echo "::error::live received no account snapshot on ${{ matrix.name }}"; exit 1; }
           grep -q '^Closed\. ' live.log || { echo "::error::live did not close cleanly on ${{ matrix.name }}"; exit 1; }
 
@@ -171,6 +174,12 @@ jobs:
           maker=$!
           sleep 5
           python examples/combos.py 30 | tee combos.log
+          # A demo exchange can lack two open markets from different events for a while: skip, don't fail.
+          if grep -q '^Found [0-9]* open market(s) from different events' combos.log; then
+            kill -INT "$maker" 2>/dev/null || true
+            echo "::notice::not enough open markets for a combo on ${{ matrix.name }} right now; combos is skipped"
+            exit 0
+          fi
           grep -q '^Bought: ' combos.log || { echo "::error::combos bought nothing on ${{ matrix.name }}"; exit 1; }
           grep -q '^Sold: ' combos.log || { echo "::error::combos did not cash out on ${{ matrix.name }}"; exit 1; }
           grep -q '^Final:   position 0' combos.log || { echo "::error::combos left a position on ${{ matrix.name }}"; exit 1; }

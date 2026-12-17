@@ -9,9 +9,29 @@ from datetime import datetime, timezone
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 from typing import Any, Callable, Optional
 
-from stx import STX, AsyncSTX, STXComboException, STXComboPriceMovedException
+from stx import STX, AsyncSTX, STXComboException, STXComboPriceMovedException, STXNotFoundException
 from stx.combos import BestQuote, CashOut, ComboPlacement, RfqOpened
 from stx.models import Market
+
+
+def read_order(client: STX, order_id: str, until: Iterable[str] = (), tries: int = 10):
+    """The order, read back by id. Reads can trail the exchange by a moment: a just-placed
+    order may not be found yet, and a just-cancelled one may still read as open. So a
+    "not found", or a status not yet in `until`, is read again for up to five seconds;
+    after that the last answer is returned (or the "not found" raised)."""
+    for attempt in range(tries):
+        last = attempt == tries - 1
+        try:
+            order = client.order(order_id)
+        except STXNotFoundException:
+            if last:
+                raise
+            print("         (not readable yet, reading again)")
+        else:
+            if not until or order.status in until or last:
+                return order
+            print(f"         (still {order.status}, reading again)")
+        time.sleep(0.5)
 
 
 def best_bid(market: Market) -> str:

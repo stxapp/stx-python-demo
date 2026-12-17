@@ -14,7 +14,7 @@ import uuid
 
 from stx import STX, STXRejectedException, STXValidationException
 
-from helpers import find_resting_buy, market_name
+from helpers import find_resting_buy, market_name, read_order
 
 with STX() as client:
     # 1. Find a market that accepts orders, whose event has not started, and a price that will rest.
@@ -45,7 +45,7 @@ with STX() as client:
         print(f"Placed:  buy 1 @ {price}  id {order_id}  status {order.status}")
 
         # 3. Read it back. The order is on the book and has not filled.
-        current = client.order(order_id)
+        current = read_order(client, order_id)
         print(
             f"Read:    status {current.status}  filled {current.filled} of {current.quantity}"
             f"  client id {current.client_order_id}"
@@ -67,7 +67,7 @@ with STX() as client:
 
     # 5. Confirm the final state.
     if order_id is not None:
-        done = client.order(order_id)
+        done = read_order(client, order_id, until=("cancelled", "filled"))
         print(f"Final:   status {done.status}  filled {done.filled}")
         if done.status != "cancelled":
             exit_code = 1
