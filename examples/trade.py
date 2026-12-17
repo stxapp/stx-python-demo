@@ -10,9 +10,10 @@ Run: python examples/trade.py
 
 import os
 import sys
+import time
 import uuid
 
-from stx import STX, STXRejectedException, STXValidationException
+from stx import STX, STXNotFoundException, STXRejectedException, STXValidationException
 
 from helpers import find_resting_buy, market_name
 
@@ -44,8 +45,17 @@ with STX() as client:
         order_id = order.id
         print(f"Placed:  buy 1 @ {price}  id {order_id}  status {order.status}")
 
-        # 3. Read it back. The order is on the book and has not filled.
-        current = client.order(order_id)
+        # 3. Read it back. The order is on the book and has not filled. A just-placed
+        #    order can take a moment to be readable, so a "not found" is retried briefly.
+        for attempt in range(10):
+            try:
+                current = client.order(order_id)
+                break
+            except STXNotFoundException:
+                if attempt == 9:
+                    raise
+                print("Read:    not readable yet, retrying")
+                time.sleep(0.5)
         print(
             f"Read:    status {current.status}  filled {current.filled} of {current.quantity}"
             f"  client id {current.client_order_id}"
