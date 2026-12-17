@@ -54,8 +54,7 @@ jobs:
             region: ontario
             env: demo
             required: false
-            # An older release: fill_mode is ignored and a normal order is placed.
-            fill_modes: ignored
+            fill_modes: "on"
     name: smoke (${{ matrix.name }})
     env:
       STX_REGION: ${{ matrix.region }}
